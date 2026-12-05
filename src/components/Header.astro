@@ -1,0 +1,88 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<header class="sticky top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur">
+  <div class="container-page flex h-16 items-center justify-between gap-4">
+    <a href="#main" class="flex min-w-0 items-center gap-2.5">
+      <span
+        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-900 text-sm font-bold text-accent-400"
+      >
+        {site.brandMonogram}
+      </span>
+      <span class="leading-tight">
+        <span class="block truncate font-semibold text-brand-900">{site.brandName}</span>
+        <span class="block truncate text-xs text-slate-500">{site.brandTagline}</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Основная навигация">
+      {site.nav.map((item) => (
+        <a
+          href={item.href}
+          class="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-brand-900"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="hidden shrink-0 lg:block">
+      <a
+        href={site.contacts.phoneHref}
+        class="inline-flex items-center gap-2 rounded-lg bg-accent-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-accent-700"
+      >
+        <Icon name="phone" class="h-4 w-4" />
+        {site.contacts.phoneLabel}
+      </a>
+    </div>
+
+    <button
+      id="menu-btn"
+      type="button"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-brand-900 transition hover:bg-slate-100 lg:hidden"
+      aria-label="Открыть меню"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <Icon name="menu" class="h-6 w-6" />
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white lg:hidden">
+    <nav class="container-page flex flex-col py-3" aria-label="Мобильная навигация">
+      {site.nav.map((item) => (
+        <a
+          href={item.href}
+          class="rounded-md px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+        >
+          {item.label}
+        </a>
+      ))}
+      <a
+        href={site.contacts.phoneHref}
+        class="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-accent-600 px-4 py-2.5 text-sm font-semibold text-white"
+      >
+        <Icon name="phone" class="h-4 w-4" />
+        {site.contacts.phoneLabel}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const isOpen = menu?.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(isOpen));
+  });
+  // Закрываем меню при переходе по якорной ссылке
+  menu?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      menu.classList.add('hidden');
+      btn?.setAttribute('aria-expanded', 'false');
+    })
+  );
+</script>

@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Брендовая палитра: тёмно-синий (brand) + зелёный (accent)
+   ============================================================ */
+@theme {
+  --color-brand-50: #f0f6fb;
+  --color-brand-100: #dcebf5;
+  --color-brand-200: #b9d5e8;
+  --color-brand-300: #8bb4d1;
+  --color-brand-400: #578cb3;
+  --color-brand-500: #356f97;
+  --color-brand-600: #23577c;
+  --color-brand-700: #1b4563;
+  --color-brand-800: #143650;
+  --color-brand-900: #0c2740;
+  --color-brand-950: #071a2e;
+
+  --color-accent-50: #edf8f3;
+  --color-accent-100: #d2efe2;
+  --color-accent-200: #a6dfc5;
+  --color-accent-300: #6ec7a2;
+  --color-accent-400: #3fad80;
+  --color-accent-500: #249067;
+  --color-accent-600: #1a7453;
+  --color-accent-700: #165d44;
+  --color-accent-800: #124937;
+  --color-accent-900: #0c3427;
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont,
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-white font-sans text-slate-700 antialiased;
+  }
+}
+
+/* Контейнер страницы */
+.container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem; /* 1152px */
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .container-page {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .container-page {
+    padding-inline: 2rem;
+  }
+}

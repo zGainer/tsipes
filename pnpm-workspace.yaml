@@ -1,0 +1,9 @@
+packages:
+  - '.'
+
+# Разрешаем запуск build-скриптов:
+# - esbuild — бандлер Vite/Astro;
+# - sharp — оптимизация изображений (astro:assets).
+allowBuilds:
+  esbuild: true
+  sharp: true

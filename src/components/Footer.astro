@@ -1,0 +1,61 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="bg-brand-950 py-12 text-slate-300">
+  <div class="container-page">
+    <div class="grid gap-10 lg:grid-cols-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-sm font-bold text-accent-400"
+          >
+            {site.brandMonogram}
+          </span>
+          <span class="leading-tight">
+            <span class="block font-semibold text-white">{site.brandName}</span>
+            <span class="block text-xs text-slate-400">{site.brandTagline}</span>
+          </span>
+        </div>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
+          {site.description}
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-white">
+          Навигация
+        </h3>
+        <ul class="mt-4 grid grid-cols-2 gap-2 text-sm">
+          {site.nav.map((item) => (
+            <li>
+              <a href={item.href} class="text-slate-400 transition hover:text-accent-300">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-white">
+          Реквизиты
+        </h3>
+        <ul class="mt-4 space-y-2 text-sm text-slate-400">
+          <li>{site.ownerName}</li>
+          <li>{site.requisites.unp}</li>
+          <li>{site.requisites.registration}</li>
+          <li>{site.requisites.bank}</li>
+        </ul>
+        <p class="mt-4 text-sm text-slate-400">
+          {site.contacts.emailLabel} · {site.contacts.phoneLabel}
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-sm text-slate-500 sm:flex-row">
+      <p>© {new Date().getFullYear()} {site.footer.copyrightName}. Все права защищены.</p>
+      <p>{site.footer.disclaimer}</p>
+    </div>
+  </div>
+</footer>

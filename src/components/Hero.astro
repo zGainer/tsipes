@@ -1,0 +1,60 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section class="relative overflow-hidden bg-brand-950 text-white">
+  <!-- Декоративные пятна -->
+  <div
+    class="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-accent-500/20 blur-3xl"
+  ></div>
+  <div
+    class="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-brand-500/20 blur-3xl"
+  ></div>
+
+  <div class="container-page relative py-20 sm:py-24 lg:py-28">
+    <div class="max-w-3xl">
+      <span
+        class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm font-medium text-accent-300"
+      >
+        <span class="h-2 w-2 rounded-full bg-accent-400"></span>
+        {site.hero.badge}
+      </span>
+
+      <h1
+        class="mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+      >
+        {site.hero.title}
+      </h1>
+
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+        {site.hero.subtitle}
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href="#contact"
+          class="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-600 px-6 py-3 text-base font-semibold text-white transition hover:bg-accent-500"
+        >
+          {site.hero.primaryCta}
+          <Icon name="arrow-right" class="h-5 w-5" />
+        </a>
+        <a
+          href="#services"
+          class="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-6 py-3 text-base font-semibold text-white transition hover:bg-white/10"
+        >
+          {site.hero.secondaryCta}
+        </a>
+      </div>
+    </div>
+
+    <dl class="mt-16 grid grid-cols-2 gap-6 sm:grid-cols-4">
+      {site.hero.stats.map((stat) => (
+        <div class="rounded-xl border border-white/10 bg-white/5 p-5">
+          <dd class="text-3xl font-bold text-accent-400">{stat.value}</dd>
+          <dt class="mt-1 text-sm text-slate-400">{stat.label}</dt>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
